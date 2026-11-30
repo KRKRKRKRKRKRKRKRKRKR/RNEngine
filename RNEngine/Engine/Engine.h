@@ -49,7 +49,8 @@ public:
 
 	//その場で描く(Game::Drawの中で呼ぶ。普段は不要)
 	void DrawMesh(int mesh, int texture, const Transform& transform, const Vector4& color);	//3D
-	void DrawSprite(const Vector2& position, const Vector2& size, float rotation, int texture, const Vector4& color);	//ピクセル座標(position=中心,rotation=度)
+	void DrawSprite(const Vector2& position, const Vector2& size, float rotation, int texture, const Vector4& color,
+		const Vector2& textureLeftTop = { 0.0f, 0.0f }, const Vector2& textureSize = { 0.0f, 0.0f });	//ピクセル座標(position=中心,rotation=度,textureSize=0で画像全体)
 
 	//確認用の線(そのフレームだけ表示。Update/Drawで毎フレーム呼ぶ)
 	void DrawLine(const Vector3& start, const Vector3& end, const Vector4& color);	//ワールド座標・1ピクセル幅

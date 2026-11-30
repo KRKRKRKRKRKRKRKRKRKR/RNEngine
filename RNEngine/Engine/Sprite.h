@@ -9,5 +9,7 @@ struct Sprite
 	float rotation = 0.0f;								//度
 	Vector4 color = { 1.0f, 1.0f, 1.0f, 1.0f };			//RGBA
 	int texture = -1;									//画像の番号
+	Vector2 textureLeftTop = { 0.0f, 0.0f };			//切り取り開始(画像のピクセル)
+	Vector2 textureSize = { 0.0f, 0.0f };				//切り取る幅高さ(0なら画像全体)
 	bool visible = true;								//falseなら描かない
 };

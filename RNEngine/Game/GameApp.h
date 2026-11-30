@@ -47,6 +47,7 @@ private:
 	int textureWhite = -1;					//白1x1(色はSpriteのcolorで付ける)
 
 	Sprite* m_sprite = nullptr;
+	Sprite* m_cutSprite = nullptr;			//切り取り確認用(ImGuiで範囲を変える)
 
 	//ソリティア風の演出(ピクセル座標・y下向きが+)
 	static constexpr int BALL_COUNT = 3;

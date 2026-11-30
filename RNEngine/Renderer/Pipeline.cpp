@@ -13,7 +13,7 @@ void Pipeline::Init(ID3D12Device* device, const wchar_t* shaderFile, DXGI_FORMAT
 	params[0].Constants.RegisterSpace = 0;
 	params[0].Constants.Num32BitValues = 16;	//float4x4=16個
 	params[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;	//頂点シェーダーのみ
-	params[0].Constants.Num32BitValues = 20;	//float4x4(16)+色(4)
+	params[0].Constants.Num32BitValues = 24;	//float4x4(16)+色(4)+UV範囲(4)
 	params[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;	//頂点でも色(ピクセル)でも使う
 
 	//[1] テクスチャ(SRV)

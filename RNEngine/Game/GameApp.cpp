@@ -14,6 +14,9 @@ void GameApp::Init(Engine& engine)
 	{
 		m_sprite = engine.CreateSprite(texture0, { 128.0f+ i*30, 128.0f + i*30 }, { 256.0f, 256.0f });
 	}
+	m_cutSprite = engine.CreateSprite(texture1, { 1000.0f, 200.0f }, { 256.0f, 256.0f });	//切り取り確認用
+	m_cutSprite->textureLeftTop = { 0.0f, 0.0f };				//画像(554x554)の左上から
+	m_cutSprite->textureSize = { 277.0f, 277.0f };				//1/4だけ表示
 	Camera& camera = engine.GetCamera();
 	camera.transform.position = { 2.0f,2.0f,-2.0f };
 	camera.transform.rotation = { 35.0f,-45.0f,0.0f };
@@ -170,6 +173,28 @@ void GameApp::DrawUI(Engine& engine)
 	ImGui::DragFloat("FovY", &camera.fovY, 0.5f, 10.0f, 120.0f);
 	bool follow = camera.transform.parent != nullptr;
 
+	ImGui::End();
+
+	ImGui::Begin("SpriteCut");									//テクスチャ切り取りの確認
+	ImGui::DragFloat2("LeftTop", &m_cutSprite->textureLeftTop.x, 1.0f, 0.0f, 554.0f);	//切り取り開始(画像ピクセル)
+	ImGui::DragFloat2("TexSize", &m_cutSprite->textureSize.x, 1.0f, 0.0f, 554.0f);		//切り取る幅高さ(0で全体)
+	ImGui::DragFloat2("Position", &m_cutSprite->position.x, 1.0f);						//画面上の中心
+	ImGui::DragFloat2("Size", &m_cutSprite->size.x, 1.0f, 1.0f, 1024.0f);				//画面上の大きさ
+	if (ImGui::Button("Full"))									//画像全体
+	{
+		m_cutSprite->textureLeftTop = { 0.0f, 0.0f };
+		m_cutSprite->textureSize = { 0.0f, 0.0f };
+	}
+	const char* names[4] = { "LT", "RT", "LB", "RB" };			//左上,右上,左下,右下の1/4
+	for (int i = 0; i < 4; i++)
+	{
+		ImGui::SameLine();
+		if (ImGui::Button(names[i]))
+		{
+			m_cutSprite->textureLeftTop = { (i % 2) * 277.0f, (i / 2) * 277.0f };	//列=i%2,行=i/2
+			m_cutSprite->textureSize = { 277.0f, 277.0f };
+		}
+	}
 	ImGui::End();
 
 	DebugCamera& debugCamera = engine.GetDebugCamera();

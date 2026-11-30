@@ -23,7 +23,7 @@ public:
 	void Resize(UINT width, UINT height);				//画面サイズに合わせて作り直す
 	void BeginFrame();									//記録開始+画面クリア
 	void Draw(const Pipeline& pipeline, const Mesh& mesh, const Texture& texture, const Transform& transform, const Vector4& color);	//描画命令を追加
-	void DrawSprite(const Pipeline& pipeline, const Mesh& mesh, const Texture& texture,const Transform& transform, const Vector4& color);	//ピクセル座標で描く
+	void DrawSprite(const Pipeline& pipeline, const Mesh& mesh, const Texture& texture,const Transform& transform, const Vector4& color, const Vector4& uvRect);	//ピクセル座標で描く(uvRect=xy開始,zwサイズ)
 	void DrawLines(const Pipeline& pipeline, const std::vector<Vertex>& vertices);	//線をまとめて描く(2頂点で1本・ワールド座標)
 	void EndFrame();									//送信+表示+GPU待ち
 

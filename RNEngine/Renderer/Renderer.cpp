@@ -88,7 +88,9 @@ struct ObjectConstants
 {
 	DirectX::XMFLOAT4X4 world;				//ワールド行列
 	Vector4 color;							//RGBA
+	Vector4 uvRect = { 0.0f, 0.0f, 1.0f, 1.0f };	//切り取り範囲(既定=画像全体)
 };
+static_assert(sizeof(ObjectConstants) == 24 * 4, "ルート定数の個数と一致させる");	//ずれたらビルドで気付く
 
 void Renderer::Draw(const Pipeline& pipeline, const Mesh& mesh, const Texture& texture,
 	const Transform& transform, const Vector4& color)
@@ -100,15 +102,15 @@ void Renderer::Draw(const Pipeline& pipeline, const Mesh& mesh, const Texture& t
 	ObjectConstants constants;
 	DirectX::XMMATRIX viewProj = m_camera.GetViewProjectionMatrix(m_aspect);	//カメラの行列
 	DirectX::XMStoreFloat4x4(&constants.world, transform.GetWorldMatrix() * viewProj);	//ワールド→画面
-	constants.color = color;
-	cmd->SetGraphicsRoot32BitConstants(0, 20, &constants, 0);				//b0へ20個(行列16+色4)
+	constants.color = color;												//uvRectは既定(全体)
+	cmd->SetGraphicsRoot32BitConstants(0, 24, &constants, 0);				//b0へ24個(行列16+色4+UV4)
 
 	mesh.Draw(cmd);							//形
 
 }
 
 void Renderer::DrawSprite(const Pipeline& pipeline, const Mesh& mesh, const Texture& texture,
-	const Transform& transform, const Vector4& color)
+	const Transform& transform, const Vector4& color, const Vector4& uvRect)
 {
 	ID3D12GraphicsCommandList* cmd = m_gfx.GetCommandList();
 	pipeline.Set(cmd);						//描き方(先にルートシグネチャを設定)
@@ -119,7 +121,8 @@ void Renderer::DrawSprite(const Pipeline& pipeline, const Mesh& mesh, const Text
 	ObjectConstants constants;
 	DirectX::XMStoreFloat4x4(&constants.world, transform.GetWorldMatrix() * projection);	//ワールド→画面
 	constants.color = color;
-	cmd->SetGraphicsRoot32BitConstants(0, 20, &constants, 0);				//b0へ20個(行列16+色4)
+	constants.uvRect = uvRect;												//切り取り範囲
+	cmd->SetGraphicsRoot32BitConstants(0, 24, &constants, 0);				//b0へ24個(行列16+色4+UV4)
 
 	mesh.Draw(cmd);							//形
 }

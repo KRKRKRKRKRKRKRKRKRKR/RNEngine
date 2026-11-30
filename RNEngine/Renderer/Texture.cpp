@@ -11,6 +11,8 @@ void Texture::Init(GraphicsDevice& gfx, const wchar_t* file)
 	DirectX::ScratchImage image;
 	Log::Info("Texture load: %ls", file);					//%lsはwchar_t文字列
 	CHECK_HR(DirectX::LoadFromWICFile(file, DirectX::WIC_FLAGS_NONE, &metadata, image));
+	m_width = (UINT)metadata.width;						//サイズを覚える
+	m_height = (UINT)metadata.height;
 
 	//GPU側のテクスチャ作成(作成直後はコピー先の状態)
 	CheckHR(DirectX::CreateTexture(device, metadata, &m_resource));

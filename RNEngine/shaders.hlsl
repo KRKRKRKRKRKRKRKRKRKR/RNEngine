@@ -16,6 +16,7 @@ cbuffer Object : register(b0) //ルート定数
 {
     row_major float4x4 world; //ワールド行列
     float4 tint; //色
+    float4 uvRect; //切り取り範囲(xy=開始,zw=サイズ,0~1)
 };
 
 Texture2D tex : register(t0); //画像
@@ -27,7 +28,7 @@ PSInput VSMain(VSInput input)				//頂点ごとに実行
     PSInput output;
     output.pos = mul(float4(input.pos, 1.0f), world); //ローカル→ワールド    
     output.color = input.color;
-    output.uv = input.uv;
+    output.uv = input.uv * uvRect.zw + uvRect.xy; //0~1を切り取り範囲へ
 
     return output;
 }

@@ -170,7 +170,7 @@ void Engine::DrawSprites()
 	for (const std::unique_ptr<Sprite>& s : m_sprites)
 	{
 		if (!s->visible) continue;
-		DrawSprite(s->position, s->size, s->rotation, s->texture, s->color);
+		DrawSprite(s->position, s->size, s->rotation, s->texture, s->color, s->textureLeftTop, s->textureSize);
 	}
 }
 
@@ -233,13 +233,23 @@ void Engine::DrawBox(const Vector3& center, const Vector3& size, const Vector4& 
 	}
 }
 
-void Engine::DrawSprite(const Vector2& position, const Vector2& size, float rotation, int texture, const Vector4& color)
+void Engine::DrawSprite(const Vector2& position, const Vector2& size, float rotation, int texture, const Vector4& color,
+	const Vector2& textureLeftTop, const Vector2& textureSize)
 {
+	//ピクセル範囲→UV(0~1)に変換
+	const Texture& tex = m_textures[texture];
+	const float w = (float)tex.GetWidth();
+	const float h = (float)tex.GetHeight();
+	Vector2 cut = textureSize;
+	if (cut.x <= 0.0f || cut.y <= 0.0f) cut = { w, h };		//未指定なら画像全体
+	const Vector4 uvRect = { textureLeftTop.x / w, textureLeftTop.y / h, cut.x / w, cut.y / h };	//開始xy,サイズzw
+
+
 	Transform t;
 	t.position.x = position.x;				//中心のピクセル位置
 	t.position.y = position.y;
 	t.scale.x = size.x;						//1x1の板を、ピクセルサイズに拡大
 	t.scale.y = size.y;
 	t.rotation.z = rotation;				//画面の回転(Z軸まわり)
-	m_renderer.DrawSprite(m_pipeline, m_meshes[m_quadMesh], m_textures[texture], t, color);
+	m_renderer.DrawSprite(m_pipeline, m_meshes[m_quadMesh], tex, t, color, uvRect);
 }
