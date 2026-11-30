@@ -1,0 +1,1 @@
+[![DebugBuild](https://github.com/KRKRKRKRKRKRKRKRKRKR/RNEngine/actions/workflows/DebugBuild.yml/badge.svg)](https://github.com/KRKRKRKRKRKRKRKRKRKR/RNEngine/actions/workflows/DebugBuild.yml)
