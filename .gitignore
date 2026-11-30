@@ -11,3 +11,6 @@ log.txt
 Docs/.obsidian/.obsidian/
 Docs/.obsidian/workspace*.json
 Docs/.trash/
+
+# DirectXTex同梱シェーダーのデバッグ情報(ビルド不要)
+RNEngine/DirectXTex/Shaders/Compiled/*.pdb
