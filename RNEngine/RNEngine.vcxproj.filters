@@ -127,25 +127,25 @@
     <ClCompile Include="UI\ImGuiLayer.cpp">
       <Filter>ソース ファイル\UI</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\backends\imgui_impl_dx12.cpp">
+    <ClCompile Include="..\externals\imgui\backends\imgui_impl_dx12.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\backends\imgui_impl_win32.cpp">
+    <ClCompile Include="..\externals\imgui\backends\imgui_impl_win32.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\imgui.cpp">
+    <ClCompile Include="..\externals\imgui\imgui.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\imgui_demo.cpp">
+    <ClCompile Include="..\externals\imgui\imgui_demo.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\imgui_draw.cpp">
+    <ClCompile Include="..\externals\imgui\imgui_draw.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\imgui_tables.cpp">
+    <ClCompile Include="..\externals\imgui\imgui_tables.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui-docking\imgui_widgets.cpp">
+    <ClCompile Include="..\externals\imgui\imgui_widgets.cpp">
       <Filter>ソース ファイル\ImGui</Filter>
     </ClCompile>
   </ItemGroup>
