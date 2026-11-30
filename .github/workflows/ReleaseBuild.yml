@@ -1,0 +1,28 @@
+name: ReleaseBuild  #ワークフロー名
+
+on:
+  push:
+    branches:
+      - master  #masterへのpushで実行
+
+env:
+  SOLUTION_FILE_PATH: RNEngine.slnx  #ルート基点のsln
+  CONFIGURATION: Release             #ビルド構成
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026  #VS2026入り環境
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6  #リポジトリ取得
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2  #msbuildにパスを通す
+        with:
+          msbuild-architecture: x64  #64bit版msbuild
+
+      - name: Setup vcpkg
+        run: '& "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" integrate install'  #MSBuildとvcpkgを連携
+
+      - name: Build
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Platform=x64 /p:Configuration=${{ env.CONFIGURATION }}  #ビルド
