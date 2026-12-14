@@ -160,7 +160,7 @@ void Engine::DrawModels()
 {
 	for (const std::unique_ptr<Model>& m : m_models)
 	{
-		if (!m->visible || m->m_mesh < 0) continue;	//読み込み失敗の形は飛ばす
+		if (!m->visible || m->m_mesh < 0 || m->m_mesh >= (int)m_meshes.size()) continue;	//読み込み失敗・範囲外の番号は飛ばす
 		DrawMesh(m->m_mesh, m->texture, m->transform, m->color);
 	}
 }

@@ -11,7 +11,10 @@ public:
 	int texture = -1;									//画像の番号
 	bool visible = true;								//falseなら描かない
 
+	void SetMesh(int mesh) { m_mesh = mesh; }			//形を差し替える(LoadMeshの番号)
+	int GetMesh() const { return m_mesh; }				//今の形の番号
+
 private:
-	friend class Engine;								//m_meshはEngineだけが設定する
-	int m_mesh = -1;									//形の番号(作った後は変えない)
+	friend class Engine;								//作るときはEngineが設定する
+	int m_mesh = -1;									//形の番号
 };
